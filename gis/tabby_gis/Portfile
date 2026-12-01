@@ -3,13 +3,12 @@ PortGroup           tabby_meta 1.0
 
 name                tabby_gis
 version             2026-12-01
-revision            0
+revision            1
 categories          gis
 description         Meta-port for stuff I usually need for R/sf
 long_description    ${description}
 
-depends_run-append \
-                    port:gdal \
+depends_run-append  port:gdal \
                     port:proj \
                     port:geos \
                     port:osmium-tool

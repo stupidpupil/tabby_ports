@@ -3,13 +3,12 @@ PortGroup           tabby_meta 1.0
 
 name                tabby_build_langs
 version             2026-12-01
-revision            4
+revision            5
 categories          devel
 description         Meta-port pinning common build-time-dep languages as non-leaves
 long_description    ${description}
 
-depends_run-append \
-                    port:go \
+depends_run-append  port:go \
                     port:perl5 \
                     port:python314 \
                     port:py314-build \

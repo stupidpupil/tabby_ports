@@ -3,11 +3,10 @@ PortGroup           tabby_meta 1.0
 
 name                tabby_compilers
 version             2026-12-01
-revision            0
+revision            1
 categories          devel
 description         Meta-port pinning common build-time compilers as non-leaves
 long_description    ${description}
 
-depends_run-append \
-                    port:gcc15 \
+depends_run-append  port:gcc15 \
                     port:clang-22

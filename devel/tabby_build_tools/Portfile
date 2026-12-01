@@ -3,35 +3,50 @@ PortGroup           tabby_meta 1.0
 
 name                tabby_build_tools
 version             2026-12-01
-revision            0
+revision            1
 categories          devel
 description         Meta-port pinning common build-time tools as non-leaves
 long_description    ${description}
 
-depends_run-append \
-                    port:autoconf \
-                    port:automake \
-                    port:bsdmake \
-                    port:bison \
-                    port:boost188 \
-                    port:cmake \
-                    port:cctools \
-                    port:flex \
-                    port:libtool \
-                    port:m4 \
-                    port:meson \
-                    port:nasm \
-                    port:ninja \
-                    port:file \
-                    port:gawk \
-                    port:grep \
-                    port:gettext \
-                    port:git \
-                    port:gmake \
-                    port:gsed \
-                    port:libgit2 \
-                    port:pkgconfig \
-                    port:yasm \
-                    port:tabby_build_doc_tools \
+# Sub-meta-ports
+depends_run-append  port:tabby_build_doc_tools \
                     port:tabby_build_langs \
                     port:tabby_compilers
+
+# Autotools & friends
+depends_run-append  port:autoconf \
+                    port:automake \
+                    port:libtool \
+                    port:m4 \
+                    port:pkgconfig
+
+# Parser generators
+depends_run-append  port:bison \
+                    port:flex
+
+# Other build systems
+depends_run-append  port:bsdmake \
+                    port:cmake \
+                    port:gmake \
+                    port:meson \
+                    port:ninja
+
+# Assemblers & binutils
+# (cctools installs unprefixed ar, as, nm, strip, etc. into ${prefix}/bin)
+depends_run-append  port:cctools \
+                    port:nasm \
+                    port:yasm
+
+# GNU userland (g-prefixed, so they don't shadow the macOS versions)
+depends_run-append  port:gawk \
+                    port:grep \
+                    port:gsed
+
+# Libraries
+depends_run-append  port:boost188 \
+                    port:gettext \
+                    port:libgit2
+
+# Misc
+depends_run-append  port:file \
+                    port:git
