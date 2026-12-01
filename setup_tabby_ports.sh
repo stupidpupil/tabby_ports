@@ -45,7 +45,10 @@ fi
 
 if [[ -d "${REPO_DIR}/.git" ]]; then
     echo "==> ${REPO_DIR} already a git checkout; pulling updates"
-    if ! git -C "${REPO_DIR}" pull --quiet --ff-only; then
+    # The checkout is owned by macports (step 2), so git's ownership check
+    # would refuse to touch it as root ("dubious ownership"). Whitelist it
+    # for this one invocation only; ownership is re-fixed in step 2 anyway.
+    if ! git -c safe.directory="${REPO_DIR}" -C "${REPO_DIR}" pull --quiet --ff-only; then
         echo "error: ${REPO_DIR} could not be fast-forwarded (local changes/divergence?)" >&2
         echo "       resolve manually, then re-run this script" >&2
         exit 1
