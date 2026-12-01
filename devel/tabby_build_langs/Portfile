@@ -2,7 +2,7 @@ PortSystem          1.0
 
 name                tabby_build_langs
 version             2026-12-01
-revision            0
+revision            1
 categories          devel
 supported_archs     noarch
 license             permissive
@@ -24,7 +24,8 @@ depends_run-append \
                     port:cabal \
                     port:sbcl \
                     port:nodejs26 \
-                    port:npm12
+                    port:npm12 \
+                    port:ngtcp2
 
 
 use_configure       no
